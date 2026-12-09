@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<title>NOVUS · Bienvenida</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--verde:#72BF44;--verde-osc:#1F3A17;--gris:#939598;--tinta:#0D1210;--panel:#151C18;--linea:#25302A;--texto:#EEF2EC}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito Sans',Avenir,Arial,sans-serif;background:var(--tinta);color:var(--texto);min-height:100vh;
+       background-image:radial-gradient(circle at 85% -10%,rgba(114,191,68,.22),transparent 45%),radial-gradient(circle at -10% 110%,rgba(114,191,68,.12),transparent 40%)}
+  .wrap{max-width:460px;margin:0 auto;padding:28px 22px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+  .marca img{height:34px;display:block}
+  .marca .txt{font-weight:300;letter-spacing:.32em;font-size:22px}
+  .marca .txt small{display:block;font-size:9px;letter-spacing:.3em;color:var(--gris);margin-top:2px}
+  .chip{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);border:1px solid rgba(114,191,68,.45);padding:6px 10px;border-radius:99px}
+  h1{font-weight:800;font-size:32px;line-height:1.08;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--verde)}
+  .bajada{color:#B9C2BB;margin:12px 0 26px;font-size:15px;line-height:1.5}
+  form{display:grid;gap:14px}
+  label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:6px}
+  input[type=text],input[type=tel],input[type=email]{width:100%;background:var(--panel);border:1px solid var(--linea);color:var(--texto);
+       font:inherit;font-size:16px;padding:14px 14px;border-radius:12px;outline:none;transition:border .2s}
+  input:focus{border-color:var(--verde)}
+  .tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tipos input{display:none}
+  .tipos label{margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--texto);background:var(--panel);border:1px solid var(--linea);
+       border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:.2s}
+  .tipos input:checked+label{border-color:var(--verde);background:rgba(114,191,68,.14);color:#fff}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#B9C2BB;line-height:1.4}
+  .check input{margin-top:3px;accent-color:var(--verde);width:18px;height:18px;flex:none}
+  button{background:var(--verde);color:#0D1210;border:0;font:inherit;font-weight:800;font-size:16px;padding:16px;border-radius:14px;cursor:pointer;margin-top:6px}
+  button:disabled{opacity:.6}
+  .err{color:#F2C14E;font-size:14px;min-height:18px}
+  .oculto{display:none!important}
+  /* Bienvenida */
+  .ticket{background:linear-gradient(140deg,#1B2A19,#121915);border:1px solid rgba(114,191,68,.35);border-radius:20px;padding:22px;margin:22px 0 30px;position:relative;overflow:hidden}
+  .ticket:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:1px dashed rgba(114,191,68,.35)}
+  .ticket small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+  .num{font-size:64px;font-weight:800;color:var(--verde);line-height:1;margin:6px 0 10px}
+  .ticket p{font-size:14px;color:#C9D1CA;line-height:1.5}
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);font-weight:600;margin:4px 0 14px}
+  .crono{list-style:none;border-left:1px solid var(--linea);margin-left:6px}
+  .crono li{position:relative;padding:0 0 18px 20px}
+  .crono li:before{content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--tinta);border:2px solid var(--verde)}
+  .crono li.dest:before{background:var(--verde)}
+  .crono .h{font-size:13px;color:var(--verde);font-weight:600}
+  .crono .t{font-size:16px;font-weight:600;margin-top:2px}
+  .crono .d{font-size:13px;color:#9FA9A1;margin-top:2px}
+  .premios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 30px}
+  .premios div{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:14px 8px;text-align:center;font-size:13px;line-height:1.3}
+  .premios b{display:block;font-size:22px;margin-bottom:6px}
+  .ig{display:block;text-align:center;text-decoration:none;color:var(--texto);border:1px solid rgba(114,191,68,.45);border-radius:14px;padding:14px;margin:0 0 26px;font-size:15px}
+  .ig b{color:var(--verde)}
+  footer{text-align:center;font-size:12px;color:var(--gris);border-top:1px solid var(--linea);padding-top:18px;line-height:1.6}
+  footer b{color:var(--verde);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="marca" id="marca"><div class="txt">NOVUS<small>DESARROLLO DIGITAL</small></div></div>
+    <span class="chip" id="chipFecha">Evento NOVUS</span>
+  </header>
+
+  <!-- PASO 1: REGISTRO -->
+  <section id="vistaRegistro">
+    <h1>Bienvenido a la <em>evolución.</em></h1>
+    <p class="bajada">Regístrate en 20 segundos. Sin papel, sin folletos: todo lo que necesitas para hoy vive aquí.</p>
+    <form id="form" autocomplete="on">
+      <div><label for="nombre">Nombre y apellido</label><input id="nombre" type="text" required minlength="3" autocomplete="name"></div>
+      <div><label for="empresa">Empresa</label><input id="empresa" type="text" autocomplete="organization"></div>
+      <div><label for="telefono">Teléfono / WhatsApp</label><input id="telefono" type="tel" required inputmode="tel" autocomplete="tel" placeholder="0414 000 0000"></div>
+      <div><label for="correo">Correo <span style="text-transform:none;letter-spacing:0">(opcional)</span></label><input id="correo" type="email" autocomplete="email"></div>
+      <div>
+        <label>Asisto como</label>
+        <div class="tipos">
+          <input type="radio" name="tipo" id="t1" value="Cliente" checked><label for="t1">Cliente</label>
+          <input type="radio" name="tipo" id="t2" value="Aliado"><label for="t2">Aliado</label>
+          <input type="radio" name="tipo" id="t3" value="Invitado"><label for="t3">Invitado</label>
+        </div>
+      </div>
+      <label class="check" style="text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="acepta" checked> Acepto que NOVUS guarde mis datos para contactarme sobre sus servicios.</label>
+      <div class="err" id="err"></div>
+      <button type="submit" id="btn">Registrarme y entrar</button>
+    </form>
+  </section>
+
+  <!-- PASO 2: BIENVENIDA + CRONOGRAMA -->
+  <section id="vistaBienvenida" class="oculto">
+    <h1>¡Hola, <em id="nomCorto">invitado</em>!</h1>
+    <div class="ticket">
+      <small>Tu número para la dinámica de cierre</small>
+      <div class="num" id="numero">#000</div>
+      <p>Ya estás participando. No tienes que guardar nada: al final del evento sorteamos en pantalla y, si sales, te llamamos por tu nombre.</p>
+    </div>
+
+    <h2>Cronograma</h2>
+    <ul class="crono" id="crono"></ul>
+
+    <h2>Al cierre se sortea</h2>
+    <div class="premios" id="premios"></div>
+
+    <a class="ig" href="https://www.instagram.com/piensanovus/" target="_blank" rel="noopener">Síguenos en Instagram <b>@piensanovus</b></a>
+    <footer>Hoy no imprimimos nada.<br><b>Piensa verde, piensa NOVUS.</b></footer>
+  </section>
+</div>
+
+<script>
+/* ====== CONTENIDO EDITABLE ====== */
+const EVENTO = { fecha: 'Jueves 10 dic · Wiko' };
+const CRONOGRAMA = [
+  { h: '9:00 am', t: 'Recepción y registro', d: 'Escanea, regístrate y ponte cómodo.' },
+  { h: '9:15 am', t: 'Nuestros aliados', d: 'Intervenciones de Sellibri y Bansy.' },
+  { h: '', t: 'Desayuno navideño', d: '' },
+  { h: '', t: 'NOVUS: presentación comercial', d: 'Promoción navideña y campaña Piensa Verde.' },
+  { h: '', t: 'Presentación técnica', d: 'La imprenta digital NOVUS por dentro.' },
+  { h: '', t: 'Receso', d: '10 minutos.' },
+  { h: '', t: 'Preguntas y respuestas', d: '' },
+  { h: '12:30 pm', t: 'Dinámica de cierre', d: 'Sorteo en pantalla con los registrados.', dest: true }
+];
+const PREMIOS = [ { i: '🌲', t: 'Mata navideña' }, { i: '👕', t: 'Camisa NOVUS' }, { i: '🧢', t: 'Gorra NOVUS' } ];
+const API = 'https://script.google.com/macros/s/AKfycbzqQ-rLGXnGo0QBRvsOFdomF-28hSijTAxgU3fQKCvNpeF7GGJCOoQdAnQ-kaxWSy1c/exec';
+/* ================================ */
+
+const $ = id => document.getElementById(id);
+const enApps = typeof google !== 'undefined' && google.script && google.script.run;
+const CLAVE = 'novus_evento_registro';
+
+function guardarLocal(v){ try{ localStorage.setItem(CLAVE, JSON.stringify(v)); }catch(e){} }
+function leerLocal(){ try{ return JSON.parse(localStorage.getItem(CLAVE)); }catch(e){ return null; } }
+
+function pintarContenido(){
+  $('chipFecha').textContent = EVENTO.fecha;
+  const ul = $('crono'); ul.innerHTML = '';
+  CRONOGRAMA.forEach(x => {
+    const li = document.createElement('li'); if (x.dest) li.className = 'dest';
+    ['h','t','d'].filter(k => x[k]).forEach(k => { const el = document.createElement('div'); el.className = k; el.textContent = x[k] || ''; li.appendChild(el); });
+    ul.appendChild(li);
+  });
+  const pr = $('premios'); pr.innerHTML = '';
+  PREMIOS.forEach(p => { const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = p.i; d.appendChild(b); d.appendChild(document.createTextNode(p.t)); pr.appendChild(d); });
+}
+
+function mostrarBienvenida(r){
+  $('nomCorto').textContent = String(r.nombre).split(' ')[0];
+  $('numero').textContent = '#' + String(r.numero).padStart(3, '0');
+  $('vistaRegistro').classList.add('oculto');
+  $('vistaBienvenida').classList.remove('oculto');
+  window.scrollTo(0, 0);
+}
+
+$('form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  $('err').textContent = '';
+  const datos = {
+    nombre: $('nombre').value.trim(), empresa: $('empresa').value.trim(),
+    telefono: $('telefono').value.trim(), correo: $('correo').value.trim(),
+    tipo: document.querySelector('input[name=tipo]:checked').value, acepta: $('acepta').checked
+  };
+  if (datos.nombre.length < 3) { $('err').textContent = 'Escribe tu nombre y apellido.'; return; }
+  if (datos.telefono.replace(/\D/g,'').length < 7) { $('err').textContent = 'Revisa tu número de teléfono.'; return; }
+  $('btn').disabled = true; $('btn').textContent = 'Registrando…';
+  const ok = r => { guardarLocal(r); mostrarBienvenida(r); };
+  const fallo = e => { $('btn').disabled = false; $('btn').textContent = 'Registrarme y entrar'; $('err').textContent = (e && e.message) || 'No se pudo registrar. Intenta de nuevo.'; };
+  if (enApps) google.script.run.withSuccessHandler(ok).withFailureHandler(fallo).registrar(datos);
+  else fetch(API, { method: 'POST', body: JSON.stringify(datos) })
+    .then(res => res.json())
+    .then(r => r.ok ? ok(r) : fallo({ message: r.error }))
+    .catch(() => fallo());
+});
+
+pintarContenido();
+const previo = leerLocal();
+if (previo && previo.numero) mostrarBienvenida(previo);
+if (enApps) google.script.run.withSuccessHandler(src => {
+  if (src) { const img = new Image(); img.src = src; img.alt = 'NOVUS'; $('marca').innerHTML = ''; $('marca').appendChild(img); }
+}).getLogo();
+</script>
+</body>
+</html>
